@@ -33,6 +33,7 @@ help:
 	@echo "  make logs-front     Follow frontend logs only"
 	@echo "  make migrate        Generate + apply Alembic migrations inside container"
 	@echo "  make migrate-apply  Apply existing migrations only"
+	@echo "  make seed-smoke     Populate the database with realistic demo data"
 	@echo "  make shell-back     Open a bash shell inside the backend container"
 	@echo "  make nuke           Stop containers and wipe the database volume (destructive)"
 	@echo ""
@@ -130,6 +131,13 @@ nuke:
 	else \
 		echo "  Aborted."; \
 	fi
+
+.PHONY: seed-smoke
+seed-smoke:
+	@if [ ! "$$(docker compose ps --status running --services 2>/dev/null | grep backend)" ]; then \
+		echo "  ERROR: backend container is not running. Run 'make up' first."; exit 1; \
+	fi
+	docker compose exec backend python scripts/seed_smoke.py
 
 .PHONY: status
 status:
