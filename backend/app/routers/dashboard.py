@@ -9,7 +9,7 @@ from app.services.report_service import get_dashboard_kpis
 router = APIRouter()
 
 
-@router.get("/", response_model=dict)
+@router.get("", response_model=dict)
 async def dashboard(
     session: AsyncSession = Depends(get_session),
     _=Depends(require_role(UserRole.ALMACEN, UserRole.ADMINISTRADOR, UserRole.INSTRUCTOR)),

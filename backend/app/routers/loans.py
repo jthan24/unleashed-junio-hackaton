@@ -13,20 +13,21 @@ from app.services.loan_service import create_loan, get_loan, list_loans, registe
 
 router = APIRouter()
 
+ALL_ROLES = (UserRole.ALMACEN, UserRole.ADMINISTRADOR, UserRole.INSTRUCTOR)
 WRITE_ROLES = (UserRole.ALMACEN, UserRole.ADMINISTRADOR)
 
 
-@router.get("/", response_model=list[LoanRead])
+@router.get("", response_model=list[LoanRead])
 async def read_loans(
     status: Optional[LoanStatus] = None,
     item_id: Optional[UUID] = None,
     session: AsyncSession = Depends(get_session),
-    _=Depends(require_role(*WRITE_ROLES)),
+    _=Depends(require_role(*ALL_ROLES)),
 ):
     return await list_loans(session, status=status, item_id=item_id)
 
 
-@router.post("/", response_model=LoanRead, status_code=201)
+@router.post("", response_model=LoanRead, status_code=201)
 async def register_loan(
     payload: LoanCreate,
     session: AsyncSession = Depends(get_session),
@@ -39,7 +40,7 @@ async def register_loan(
 async def read_loan(
     loan_id: UUID,
     session: AsyncSession = Depends(get_session),
-    _=Depends(require_role(*WRITE_ROLES)),
+    _=Depends(require_role(*ALL_ROLES)),
 ):
     return await get_loan(session, loan_id)
 

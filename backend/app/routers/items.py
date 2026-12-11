@@ -14,21 +14,22 @@ from app.services.movement_service import list_item_movements
 
 router = APIRouter()
 
+ALL_ROLES = (UserRole.ALMACEN, UserRole.ADMINISTRADOR, UserRole.INSTRUCTOR)
 WRITE_ROLES = (UserRole.ALMACEN, UserRole.ADMINISTRADOR)
 
 
-@router.get("/", response_model=list[ItemRead])
+@router.get("", response_model=list[ItemRead])
 async def read_items(
     name: Optional[str] = None,
     location: Optional[str] = None,
     category: Optional[str] = None,
     session: AsyncSession = Depends(get_session),
-    _=Depends(require_role(*WRITE_ROLES)),
+    _=Depends(require_role(*ALL_ROLES)),
 ):
     return await list_items(session, name=name, location=location, category=category)
 
 
-@router.post("/", response_model=ItemRead, status_code=201)
+@router.post("", response_model=ItemRead, status_code=201)
 async def register_item(
     payload: ItemCreate,
     session: AsyncSession = Depends(get_session),
@@ -41,7 +42,7 @@ async def register_item(
 async def read_item(
     item_id: UUID,
     session: AsyncSession = Depends(get_session),
-    _=Depends(require_role(*WRITE_ROLES)),
+    _=Depends(require_role(*ALL_ROLES)),
 ):
     return await get_item(session, item_id)
 
@@ -60,6 +61,6 @@ async def patch_item(
 async def read_item_movements(
     item_id: UUID,
     session: AsyncSession = Depends(get_session),
-    _=Depends(require_role(*WRITE_ROLES)),
+    _=Depends(require_role(*ALL_ROLES)),
 ):
     return await list_item_movements(session, item_id)

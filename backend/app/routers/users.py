@@ -10,7 +10,7 @@ from app.services.user_service import create_user, list_users
 router = APIRouter()
 
 
-@router.get("/", response_model=list[UserRead])
+@router.get("", response_model=list[UserRead])
 async def read_users(
     session: AsyncSession = Depends(get_session),
     _=Depends(require_role(UserRole.ADMINISTRADOR, UserRole.ALMACEN, UserRole.INSTRUCTOR)),
@@ -18,7 +18,7 @@ async def read_users(
     return await list_users(session)
 
 
-@router.post("/", response_model=UserRead, status_code=201)
+@router.post("", response_model=UserRead, status_code=201)
 async def register_user(
     payload: UserCreate,
     session: AsyncSession = Depends(get_session),
