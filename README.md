@@ -101,3 +101,15 @@ please create the steerings files for this
   in one file.
 
 ```
+
+
+# fase 2 implementation
+
+```txt
+/tools trust-all
+
+implement
+
+This session start with 6% of prev usage
+
+```
