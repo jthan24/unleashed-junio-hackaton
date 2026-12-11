@@ -46,6 +46,7 @@ export const registerTransfer = (payload) =>
 
 // --- Loans ---
 export const fetchLoans = (params) => api.get("/loans", { params });
+export const fetchLoan = (id) => api.get(`/loans/${id}`);
 export const createLoan = (payload) => api.post("/loans", payload);
 export const registerReturn = (id, payload) =>
   api.patch(`/loans/${id}/return`, payload);

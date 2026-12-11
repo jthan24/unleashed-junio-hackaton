@@ -112,4 +112,73 @@ implement
 
 This session start with 6% of prev usage
 
+This implementation uses: Credits: turn 6.02 • session 12.67 | Time: 7m 15s
+
+Next step is Phase 2 — Authentication, which means the POST /auth/login router, the auth schemas, and LoginView.vue. Ready when you are.
+
+Credits: turn 2.08 • session 14.76 | Time: 47s
+
+
+The app can now boot and authenticate. Next is Phase 3 — Item Registration and Query (HU-01, HU-02): item schemas, item_service, items
+  router, ItemsView.vue, and ItemFormView.vue. Ready when you are.
+
+Credits: turn 2.63 • session 17.39 | Time: 1m 8s
+
+Next is Phase 4 — Stock Movements (HU-06, HU-07): movement schemas, movement_service with the stock floor guard (RN-06) and authorizer check
+  (RN-03), movements router, and MovementsView.vue with the three tabs. Ready when you say go.
+
+Credits: turn 2.28 • session 19.67 | Time: 5m 54s
+
+Next is Phase 5 — Loan Management (HU-03, HU-04): loan schemas, loan_service with the DISPONIBLE status guard (RN-02) and return condition
+  recording (RN-04), loans router, and three views (LoansView, LoanFormView, ReturnFormView). Ready when you say go.
+
+Credits: turn 3.01 • session 22.69 | Time: 1m 20s
+
+Next is Phase 6 — Traceability (GET /items/{id}/movements endpoint + ItemDetailView.vue), then Phase 7 — Dashboard and Reports. Want me to
+  do both in one go?
+
+Credits: turn 3.89 • session 26.58 | Time: 6m 22s
+
+Only Phase 8 (AI prediction) and Phase 9 (Users view + polish) remain. The AI feature needs the ml/trainer.py and ml/predictor.py backend files
+  plus the GET /reports/predict/{item_id} endpoint. The ItemDetailView is already wired to display the prediction card — it just needs the backend
+  endpoint to exist. Want me to continue?
+
+Credits: turn 4.80 • session 31.38 | Time: 1m 22s
+
+Pase 9
+
+Credits: turn 5.61 • session 37.00 | Time: 6m 15s
+
+Phase 10
+
+Credits: turn 1.34 • session 38.35 | Time: 5m 14s
+
+What was built
+  
+  ┌───────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Phase │ Deliverable                                                                                                                         │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 1     │ Full project scaffold — backend packages, Alembic, all 4 SQLAlchemy models, auth JWT, seed script, FastAPI app, both Dockerfiles,   │
+  │       │ Compose, .env.example                                                                                                               │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 2     │ Auth — POST /auth/login + POST /auth/logout, LoginView.vue, NavBar.vue                                                              │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 3     │ Item CRUD — GET/POST/PATCH /items, ItemsView.vue, ItemFormView.vue, AlertBanner, DataTable                                          │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 4     │ Stock movements — entry, withdrawal (RN-03, RN-06), transfer — MovementsView.vue with three tabs                                    │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 5     │ Loan lifecycle — create (RN-02), return (RN-04), incident detection — LoansView, LoanFormView, ReturnFormView                       │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 6     │ Traceability — GET /items/{id}/movements, ItemDetailView.vue with full movement timeline                                            │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 7     │ Dashboard + reports — KPI cards, low-stock alerts, by-location grid, CSV export, DashboardView, ReportsView, KpiCard                │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 8     │ AI prediction — local LinearRegression per item, joblib serialization, GET /reports/predict/{item_id}, prediction card in           │
+  │       │ ItemDetailView                                                                                                                      │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 9     │ Users — GET/POST /users, UsersView.vue, all __init__.py files, index.html                                                           │
+  ├───────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ 10    │ Validation — all 6 business rules verified, all 6 acceptance tests covered, ReturnFormView fixed to use GET /loans/{id} directly    │
+  └───────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
 ```
