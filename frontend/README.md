@@ -14,10 +14,10 @@ Vue 3 single-page application built with Vite. Communicates with the FastAPI bac
 
 ## Prerequisites
 
-| Tool | Version | Check |
-|------|---------|-------|
-| Node.js | 20+ | `node --version` |
-| npm | 9+ | `npm --version` |
+| Tool    | Version | Check            |
+| ------- | ------- | ---------------- |
+| Node.js | 20+     | `node --version` |
+| npm     | 9+      | `npm --version`  |
 
 No global build tools are required beyond Node and npm.
 
@@ -99,8 +99,8 @@ The Nginx configuration in `frontend/nginx.conf` handles Vue Router history mode
 
 ## Environment variables
 
-| Variable | Where | Description |
-|----------|-------|-------------|
+| Variable            | Where                       | Description                                                                                                                                                               |
+| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_API_BASE_URL` | `frontend/.env.local` (dev) | Backend base URL seen by the browser. Set to `http://localhost:8000` for local dev. In Docker, Nginx handles routing — this variable is only used by the Vite dev server. |
 
 Never put secrets or tokens in `VITE_*` variables — they are embedded in the browser bundle.
@@ -147,20 +147,20 @@ frontend/
 
 ## Route reference
 
-| Name | Path | View | Auth |
-|------|------|------|------|
-| `login` | `/login` | `LoginView` | Public |
-| `dashboard` | `/` | `DashboardView` | Required |
-| `items` | `/items` | `ItemsView` | Required |
-| `item-detail` | `/items/:id` | `ItemDetailView` | Required |
-| `item-create` | `/items/new` | `ItemFormView` | Required |
-| `item-edit` | `/items/:id/edit` | `ItemFormView` | Required |
-| `loans` | `/loans` | `LoansView` | Required |
-| `loan-create` | `/loans/new` | `LoanFormView` | Required |
-| `loan-return` | `/loans/:id/return` | `ReturnFormView` | Required |
-| `movements` | `/movements` | `MovementsView` | Required |
-| `reports` | `/reports` | `ReportsView` | Required |
-| `users` | `/users` | `UsersView` | ADMINISTRADOR only |
+| Name          | Path                | View             | Auth               |
+| ------------- | ------------------- | ---------------- | ------------------ |
+| `login`       | `/login`            | `LoginView`      | Public             |
+| `dashboard`   | `/`                 | `DashboardView`  | Required           |
+| `items`       | `/items`            | `ItemsView`      | Required           |
+| `item-detail` | `/items/:id`        | `ItemDetailView` | Required           |
+| `item-create` | `/items/new`        | `ItemFormView`   | Required           |
+| `item-edit`   | `/items/:id/edit`   | `ItemFormView`   | Required           |
+| `loans`       | `/loans`            | `LoansView`      | Required           |
+| `loan-create` | `/loans/new`        | `LoanFormView`   | Required           |
+| `loan-return` | `/loans/:id/return` | `ReturnFormView` | Required           |
+| `movements`   | `/movements`        | `MovementsView`  | Required           |
+| `reports`     | `/reports`          | `ReportsView`    | Required           |
+| `users`       | `/users`            | `UsersView`      | ADMINISTRADOR only |
 
 ---
 
