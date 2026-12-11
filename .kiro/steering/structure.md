@@ -8,6 +8,7 @@
 ├── docker-compose.yml                  # Wires postgres, backend, and frontend services
 │
 ├── backend/
+│   ├── README.md                       # Backend-scoped run instructions: venv, uvicorn, Alembic, env vars
 │   ├── Dockerfile                      # python:3.12-slim; entrypoint runs migrations then uvicorn
 │   ├── requirements.txt                # Pinned Python dependencies
 │   ├── alembic.ini                     # Alembic configuration
@@ -49,6 +50,7 @@
 │           └── predictor.py           # Loads model, returns prediction + confidence level
 │
 └── frontend/
+    ├── README.md                       # Frontend-scoped run instructions: npm, Vite, env vars, routes
     ├── Dockerfile                      # Multi-stage: node:20-alpine build → nginx:alpine serve
     ├── package.json
     ├── vite.config.js                  # Proxy /api → http://backend:8000 for local dev

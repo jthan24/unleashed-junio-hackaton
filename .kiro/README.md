@@ -16,7 +16,9 @@ This directory holds all Kiro configuration for the project. Everything here is 
 │   ├── structure.md                   # Folder layout, naming conventions, architectural rules
 │   ├── backend.md                     # FastAPI/SQLAlchemy/Alembic/auth/error patterns
 │   ├── frontend.md                    # Vue 3 script-setup, Pinia, Axios, router, components
-│   └── docker.md                      # Dockerfile patterns, Compose structure, env vars, CLI commands
+│   ├── docker.md                      # Dockerfile patterns, Compose structure, env vars, CLI commands
+│   ├── makefile.md                    # All make targets, rules for adding new targets
+│   └── docs.md                        # README ownership, what each README must contain, update triggers
 │
 ├── hooks/                             # Automatic actions triggered by agent events
 │   ├── python-format-lint.json        # PostFileSave → ruff format + ruff check on backend/*.py
@@ -25,7 +27,9 @@ This directory holds all Kiro configuration for the project. Everything here is 
 │   ├── secret-guard.json              # PostFileSave → scans all saved files for hardcoded secrets
 │   ├── router-schema-check.json       # PostFileSave → enforces router conventions on routers/*.py
 │   ├── vue-conventions-check.json     # PostFileSave → enforces Vue conventions on *.vue files
-│   └── business-rules-check.json      # PostFileSave → verifies RN-01–RN-06 in services/*.py
+│   ├── business-rules-check.json      # PostFileSave → verifies RN-01–RN-06 in services/*.py
+│   ├── backend-readme-update.json     # PostFileSave → checks backend/README.md when config files change
+│   └── frontend-readme-update.json    # PostFileSave → checks frontend/README.md when config files change
 │
 └── specs/
     └── inventory-management/
@@ -48,6 +52,8 @@ Steering files are Markdown documents that Kiro loads automatically at the start
 | `backend.md` | How to write routers, services, schemas, models, auth, and migrations |
 | `frontend.md` | How to write Vue components, manage state, call APIs, handle errors |
 | `docker.md` | How to write Dockerfiles and Compose, manage env vars, run common commands |
+| `makefile.md` | Every make target, rules for adding targets, guard requirements |
+| `docs.md` | README ownership table, required sections per README, file-change update triggers |
 
 **To add a new steering file:** create a `.md` file in `.kiro/steering/`. It activates immediately in the next session.
 
@@ -68,6 +74,8 @@ Hooks run automatically when the agent saves a file. They require no manual invo
 | `router-schema-check.json` | PostFileSave | `backend/app/routers/.*\.py$` | Agent prompt: enforce router conventions |
 | `vue-conventions-check.json` | PostFileSave | `frontend/src/.*\.vue$` | Agent prompt: enforce Vue script-setup conventions |
 | `business-rules-check.json` | PostFileSave | `backend/app/services/.*\.py$` | Agent prompt: verify RN-01 through RN-06 |
+| `backend-readme-update.json` | PostFileSave | `backend/(requirements\.txt\|Dockerfile\|app/core/config\.py\|app/routers/.*\.py)$` | Agent prompt: check backend/README.md for staleness |
+| `frontend-readme-update.json` | PostFileSave | `frontend/(package\.json\|Dockerfile\|vite\.config\.js\|nginx\.conf\|src/router/.*\.js)$` | Agent prompt: check frontend/README.md for staleness |
 
 **To disable a hook without deleting it:** set `"enabled": false` in the JSON file.
 

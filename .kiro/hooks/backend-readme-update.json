@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Backend README update check",
+      "description": "When a backend config file, Dockerfile, requirements, or router changes, reviews whether backend/README.md needs updating.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/(requirements\\.txt|Dockerfile|app/core/config\\.py|app/routers/.*\\.py)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file that affects the backend's public interface or setup was just saved: {{file}}.\n\nRead backend/README.md and the saved file. Determine whether the README is now out of date in any of these areas:\n- Environment variables table (new or removed settings in config.py)\n- Dependencies section (new package in requirements.txt)\n- API docs or endpoint references (new or removed router)\n- Dockerfile entrypoint or base image change\n- Alembic workflow commands\n\nIf the README is accurate, stay silent.\nIf it is out of date, describe exactly what section needs changing and propose the updated text. Do not rewrite the entire file — show only the diff needed."
+      }
+    }
+  ]
+}

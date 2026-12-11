@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontend README update check",
+      "description": "When a frontend config file, Dockerfile, package.json, router, or Nginx config changes, reviews whether frontend/README.md needs updating.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend/(package\\.json|Dockerfile|vite\\.config\\.js|nginx\\.conf|src/router/.*\\.js)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file that affects the frontend's setup, routing, or build was just saved: {{file}}.\n\nRead frontend/README.md and the saved file. Determine whether the README is now out of date in any of these areas:\n- Environment variables table (new VITE_* variable)\n- npm scripts (new script in package.json)\n- Route reference table (new or removed route in router/index.js)\n- Vite proxy rules or build output directory (vite.config.js)\n- Nginx proxy or static serving config (nginx.conf)\n- Node or npm version requirements (Dockerfile base image change)\n\nIf the README is accurate, stay silent.\nIf it is out of date, describe exactly what section needs changing and propose the updated text. Do not rewrite the entire file — show only the diff needed."
+      }
+    }
+  ]
+}
