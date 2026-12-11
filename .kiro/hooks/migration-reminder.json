@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Alembic migration reminder",
+      "description": "When the agent edits a SQLAlchemy model file, reminds it to generate an Alembic migration so the schema stays in sync with the models.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/app/models/.*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A SQLAlchemy model file was just saved. Check whether this change adds, removes, or modifies any mapped column, table, or enum. If it does, remind the user to run:\n\n  docker compose exec backend alembic revision --autogenerate -m \"<describe the change>\"\n\nand review the generated file in backend/alembic/versions/ before proceeding. Do not generate the migration automatically — only prompt the user."
+      }
+    }
+  ]
+}

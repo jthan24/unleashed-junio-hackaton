@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Format and lint Vue/JS files",
+      "description": "Runs Prettier + ESLint --fix on any frontend file the agent saves. Enforces consistent formatting and catches common Vue 3 / JS issues.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend/.*\\.(vue|js|ts)$",
+      "action": {
+        "type": "command",
+        "command": "cd frontend && npx prettier --write \"$FILEPATH\" && npx eslint --fix \"$FILEPATH\""
+      },
+      "timeout": 30
+    }
+  ]
+}

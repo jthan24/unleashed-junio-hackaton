@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Vue conventions check",
+      "description": "When the agent saves a Vue component, verifies it follows the project conventions: script setup only, no Options API, Axios only via api.js, error/loading state pattern.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend/src/.*\\.vue$",
+      "action": {
+        "type": "agent",
+        "prompt": "A Vue component was just saved. Review it against these rules and report any violations:\n\n1. Must use `<script setup>` — no `export default { ... }` Options API.\n2. Must not import `axios` directly — all HTTP calls must use functions from `src/services/api.js`.\n3. Views that fetch data on mount must have `loading` and `error` reactive refs, and display `<AlertBanner>` when `error` is set.\n4. Forms that mutate data must validate required fields before calling the API and show inline field errors, not only an `AlertBanner`.\n5. After a successful mutation, the view must navigate back using `router.push({ name: '...' })`.\n6. Must not contain hardcoded API URLs or base paths — use the functions from `src/services/api.js`.\n\nFor each violation found, show the line and explain the fix. If no violations exist, do nothing and do not comment."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Router and schema consistency check",
+      "description": "When the agent saves a FastAPI router, verifies that every endpoint has a response_model, correct status codes, and delegates to a service rather than querying the DB directly.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/app/routers/.*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A FastAPI router file was just saved. Review it against these rules and report any violations:\n\n1. Every endpoint decorator must include `response_model=<SomeSchema>`.\n2. POST endpoints that create a resource must use `status_code=201`.\n3. No endpoint should import or use `AsyncSession` directly for queries — all DB access must be delegated to a service function in `app/services/`.\n4. Every write endpoint (POST, PATCH, DELETE) must include a `require_role(...)` dependency.\n5. No `session.commit()` calls inside the router.\n\nFor each violation found, show the line and explain the fix. If no violations exist, do nothing and do not comment."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Business rules guard",
+      "description": "When the agent saves a service file, verifies the six core business rules are enforced in any new or modified function.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/app/services/.*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A service file was just saved. Review any new or modified functions against these business rules and report violations:\n\nRN-01: Every item creation must supply a unique `code`. If the service does not check for duplicate codes (HTTP 409), flag it.\nRN-02: Any loan creation must verify `item.status == ItemStatus.DISPONIBLE` before proceeding. If this check is missing, flag it.\nRN-03: Any SALIDA or PRESTAMO movement must require a non-null `authorizer_id`. If this is not validated, flag it.\nRN-04: Any return registration must record `return_condition`. If the field is not required or not saved, flag it.\nRN-05: Every function that mutates an item or its quantity must insert a `Movement` row in the same transaction. If a mutation has no corresponding movement insert, flag it.\nRN-06: Any function that decrements `item.quantity` must verify the result would not go below zero before committing. If this guard is missing, flag it.\n\nFor each violation, show the function name, the missing guard, and the fix. If all rules are satisfied, do nothing and do not comment."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Format and lint Python files",
+      "description": "Runs ruff format + ruff check --fix on any backend Python file the agent saves. Keeps code style consistent without manual intervention.",
+      "trigger": "PostFileSave",
+      "matcher": "backend/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m ruff format \"$FILEPATH\" && python -m ruff check --fix \"$FILEPATH\""
+      },
+      "timeout": 30
+    }
+  ]
+}
